@@ -13,4 +13,6 @@ public class Spell : ScriptableObject
     [SerializeField]
     private float speed;
     public UnityEvent OnCollision;
+    public UnityEvent OnCast;
+
 }
