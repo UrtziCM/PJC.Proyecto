@@ -1,44 +1,39 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput), typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField]
+    GameObject head;
     Rigidbody rb;
-    Animator animator;
     Vector3 direction;
+    Vector2 lookDelta;
     [SerializeField]
     float speed;
     float maxSpeed;
     [SerializeField]
     private float runningMultiplier;
     bool running = false;
-    int currentCollisionCount = 0;
-    public bool onAir;
-    private bool justJumped = false;
 
-    private List<Rigidbody> ragdollRbs = new();
-    private List<Collider> ragdollColliders = new();
+    [SerializeField]
+    private float sensitivity;
 
+    PlayerAnimation anim;
+
+    Vector2 rotation = Vector2.zero;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        animator = GetComponentInChildren<Animator>();
+        anim = GetComponent<PlayerAnimation>();
         maxSpeed = speed * runningMultiplier;
-        foreach (Rigidbody rb in GetComponentsInChildren<Rigidbody>())
-        {
-            if (rb.gameObject == gameObject)
-                continue;
-            ragdollRbs.Add(rb);
-            Collider collider = rb.GetComponent<Collider>();
-            ragdollColliders.Add(collider);
-            collider.enabled = false;
-        }
-        SetRagdoll(false);
+
+        anim.SetRagdoll(false);
     }
 
     public void OnMove(InputValue value)
@@ -47,79 +42,28 @@ public class PlayerMovement : MonoBehaviour
         direction = new Vector3(input.x, 0, input.y);
     }
 
-    public void OnRun()
+    public void OnLook(InputValue value)
     {
-        running = !running;
+        Vector2 input = value.Get<Vector2>();
+        lookDelta = input;
     }
 
     // Update is called once per frame
     void Update()
     {
-    }
+        rotation.y += lookDelta.x * sensitivity * Time.deltaTime;
+        rotation.x -= lookDelta.y * sensitivity * Time.deltaTime;
 
-    private void SetAirbound(bool isAirbound)
-    {
-        animator.SetBool("OnAir", onAir);
-    }
-
-    private void SetRagdoll(bool ragdoll)
-    {
-        if (ragdoll)
-        {
-            animator.enabled = false;
-            ragdollRbs.ForEach((rb) =>
-            {
-                rb.isKinematic = false;
-                rb.useGravity = true;
-            });
-            ragdollColliders.ForEach((collider) =>
-            {
-                collider.enabled = true;
-            });
-        }
-        else
-        {
-            animator.enabled = true;
-            ragdollRbs.ForEach((rb) =>
-            {
-                rb.isKinematic = true;
-                rb.useGravity = false;
-            });
-            ragdollColliders.ForEach((collider) =>
-            {
-                collider.enabled = false;
-            });
-
-        }
-    }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        currentCollisionCount++;
-        if (onAir)
-        {
-            SetAirbound(false);
-
-        }
-    }
-
-
-    private void OnCollisionExit(Collision collision)
-    {
-        currentCollisionCount--;
-        if (currentCollisionCount == 0)
-        {
-            SetAirbound(true);
-        }
-
+        rotation.x = Mathf.Clamp(rotation.x, -90, 90);
+        head.transform.localRotation = Quaternion.Euler(rotation.x, 0, 0);
+        transform.rotation = Quaternion.Euler(0, rotation.y, 0);
     }
 
     private void FixedUpdate()
     {
         var speedCurrent = rb.linearVelocity.magnitude;
-
-        rb.linearVelocity = direction * (!running ? speed : maxSpeed);
-        animator.SetFloat("Horizontal", direction.x);
-        animator.SetFloat("Vertical", direction.z);
+        Vector3 flatForward = new Vector3(head.transform.forward.x, 0, head.transform.forward.z);
+        rb.linearVelocity = (Quaternion.LookRotation(flatForward) * direction * (!running ? speed : maxSpeed)) + (9.8f * rb.mass * Vector3.down);
+        anim.SetSpeed(Vector2.right * direction.x + Vector2.up * direction.z);
     }
 }

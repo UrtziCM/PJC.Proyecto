@@ -27,6 +27,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Cast",
+                    "type": "Button",
+                    "id": "a812a38f-34e9-4eab-b973-465da5a20aed",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Move",
                     "type": "Value",
                     "id": "2087f3ef-e23c-44df-afef-9c3624752314",
@@ -186,6 +196,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4339f663-18dd-4082-b728-470455bd2913",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Cast",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

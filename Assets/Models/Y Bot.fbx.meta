@@ -1,29 +1,9 @@
 fileFormatVersion: 2
-guid: 0fc4b3fcf6c286844a4a460bb0560204
+guid: 60dbdb94c6089b64bb18bbd708e92ab0
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: Ch39_1001_Diffuse
-    second: {fileID: 2800000, guid: 9c35cc1998b2a51488237d54892c34d2, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: Ch39_1001_Glossiness
-    second: {fileID: 2800000, guid: 497845ea209456647827e14fda5d07b7, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: Ch39_1001_Normal
-    second: {fileID: 2800000, guid: 7c9c366df0ce38f41af7dbf82987ace4, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: Ch39_1001_Specular
-    second: {fileID: 2800000, guid: 52161ff69f8d8be4ea417afe4a9b303a, type: 3}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0

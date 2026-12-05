@@ -5,14 +5,14 @@ using UnityEngine.Events;
 public class Spell : ScriptableObject
 {
     [SerializeField]
-    private int manaCost;
+    public int manaCost;
     [SerializeField]
-    private float damage;
+    public float damage;
     [SerializeField]
-    private float cooldown;
+    public float cooldown;
     [SerializeField]
-    private float speed;
-    public UnityEvent OnCollision;
-    public UnityEvent OnCast;
+    public float speed;
+    public UnityEvent<Collision, Spell> OnCollision;
+    public UnityEvent<Spell> OnCast;
 
 }
