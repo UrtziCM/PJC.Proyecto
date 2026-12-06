@@ -35,7 +35,9 @@ public class SpellComponent : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        spellInfo.OnCollision?.Invoke(collision, spellInfo);
+        foreach (SpellCollisionEffect effect in spellInfo.CollisionEffects)
+            effect.Execute(spellInfo, collision);
+
         Debug.Log(collision.collider.gameObject);
         if (collision.collider.gameObject != Caster)
         {
@@ -46,8 +48,8 @@ public class SpellComponent : MonoBehaviour
 
     void Cast()
     {
-
-        spellInfo.OnCast?.Invoke(spellInfo);
+        foreach (SpellEffect effect in spellInfo.CastEffects)
+            effect.Execute(spellInfo);
     }
 
 }

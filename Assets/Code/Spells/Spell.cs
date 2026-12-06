@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -14,7 +16,7 @@ public class Spell : ScriptableObject
     public float cooldown;
     [SerializeField]
     public float speed;
-    public UnityEvent<Collision, Spell> OnCollision;
-    public UnityEvent<Spell> OnCast;
+    public List<SpellCollisionEffect> CollisionEffects;
+    public List<SpellEffect> CastEffects;
 
 }
