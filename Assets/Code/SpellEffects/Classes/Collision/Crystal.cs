@@ -7,7 +7,7 @@ public class DirectHitDamage : SpellCollisionEffect
 {
     public override void Execute(Spell info, Collision collision)
     {
-        if (collision.collider.TryGetComponent(out PlayerHealth hp))
+        if (collision.collider.TryGetComponent(out HealthComponent hp))
         {
             hp.TakeDamage(info.damage);
         }
