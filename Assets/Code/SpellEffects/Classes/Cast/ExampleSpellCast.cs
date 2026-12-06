@@ -1,7 +1,7 @@
 using UnityEngine;
 [CreateAssetMenu(
     fileName ="Example", // Cambiar example por el nombre de hechizo
-    menuName = "Spell/CastEffect/Example" // Cambiar example por el nombre de hechizo
+    menuName = "Spells/CastEffect/Example" // Cambiar example por el nombre de hechizo
 )]
 public class ExampleSpellCast : SpellEffect
 {

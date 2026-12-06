@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 using static UnityEngine.EventSystems.EventTrigger;
 [CreateAssetMenu(
     fileName = "FireBall",
-    menuName = "Spell/CollisionEffect/DmgExplosion"
+    menuName = "Spells/CollisionEffect/DmgExplosion"
 )]
 public class FireBall : SpellCollisionEffect
 {
