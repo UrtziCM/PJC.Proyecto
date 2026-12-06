@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.Events;
 
+
+
 [CreateAssetMenu(fileName = "Spell", menuName = "Spell")]
 public class Spell : ScriptableObject
 {

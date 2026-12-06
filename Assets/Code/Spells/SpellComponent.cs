@@ -1,12 +1,13 @@
 using UnityEngine;
 
+
 [RequireComponent(typeof(Rigidbody))]
 public class SpellComponent : MonoBehaviour
 {
     [SerializeField]
-    Spell spellInfo;
+    public Spell spellInfo;
     Rigidbody rb;
-    GameObject caster;
+    public GameObject Caster;
 
     private void Awake()
     {
@@ -27,9 +28,20 @@ public class SpellComponent : MonoBehaviour
     {
     }
 
+    private void FixedUpdate()
+    {
+        rb.linearVelocity = transform.forward * spellInfo.speed;
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         spellInfo.OnCollision?.Invoke(collision, spellInfo);
+        Debug.Log(collision.collider.gameObject);
+        if (collision.collider.gameObject != Caster)
+        {
+
+            Destroy(gameObject);
+        }
     }
 
     void Cast()

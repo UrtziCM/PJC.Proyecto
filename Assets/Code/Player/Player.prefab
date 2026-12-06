@@ -237,7 +237,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7050662446692505475}
   serializedVersion: 5
-  m_Mass: 70
+  m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -251,7 +251,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
@@ -304,9 +304,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   head: {fileID: 537687194873345750}
-  speed: 6
+  speed: 12
   runningMultiplier: 2
-  sensitivity: 45
+  sensitivity: 90
 --- !u!114 &1070337929775906197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319,6 +319,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2982b1b9a78221646bd5170fd541717f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  spellPrefab: {fileID: 8324339755044624164, guid: 2c00dfde26b2240439b404fbf5480a56, type: 3}
 --- !u!1001 &5960081760133150803
 PrefabInstance:
   m_ObjectHideFlags: 0

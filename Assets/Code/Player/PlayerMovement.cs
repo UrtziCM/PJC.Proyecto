@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField]
-    GameObject head;
+    public GameObject head;
     Rigidbody rb;
     Vector3 direction;
     Vector2 lookDelta;
