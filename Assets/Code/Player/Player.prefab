@@ -175,6 +175,7 @@ GameObject:
   - component: {fileID: 7658799374542039003}
   - component: {fileID: 8272481030749920889}
   - component: {fileID: 1070337929775906197}
+  - component: {fileID: 1940170220914797055}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -320,6 +321,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   spellPrefab: {fileID: 8324339755044624164, guid: 2c00dfde26b2240439b404fbf5480a56, type: 3}
+  spells: []
+--- !u!114 &1940170220914797055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7050662446692505475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 059b133b40a52954c92a2f02706356fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  health: 1
+  regenTimer: 0
+  timeToStartRegen: 2
+  regenDuration: 3
 --- !u!1001 &5960081760133150803
 PrefabInstance:
   m_ObjectHideFlags: 0
