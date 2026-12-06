@@ -135,6 +135,10 @@ PrefabInstance:
       propertyPath: 'spells.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 3846d632a7bdf5b44b38b85d24812576, type: 2}
+    - target: {fileID: 1114592089836065208, guid: 118ae74485547454993331812929798c, type: 3}
+      propertyPath: canRegen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6600166938131756925, guid: 118ae74485547454993331812929798c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
