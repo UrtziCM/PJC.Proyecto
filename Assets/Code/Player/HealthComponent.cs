@@ -3,25 +3,20 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour
+public class HealthComponent : MonoBehaviour
 {
-    [SerializeField]
-    float health = 1;
+    [Header("Vida")]
+    [SerializeField] float health = 1;
+    [SerializeField] private int maxHealth = 1;
 
-    private int maxHealth = 1;
-
-    private Coroutine regenActive = null;
-
-    [SerializeField]
-    private float regenTimer = 0f;
-
-    [SerializeField]
-    private int timeToStartRegen = 2;
-
-    [SerializeField]
-    private int regenDuration = 3;
+    [Header("Regeneracion de vida")]
+    [SerializeField] private bool canRegen = false;
+    [SerializeField] private float regenStartTimer = 0f;
+    [SerializeField] private int timeToStartRegen = 2;
+    [SerializeField] private int regenDuration = 3;
 
     public event Action onDead;
+    private Coroutine regenActive = null;
 
     void Start()
     {
@@ -30,17 +25,22 @@ public class PlayerHealth : MonoBehaviour
 
     void Update()
     {
-        if (health == maxHealth || regenActive != null)
+        if (!canRegen)
         {
-            regenTimer = 0f;
             return;
         }
 
-        regenTimer += Time.deltaTime;
-
-        if (regenTimer >= timeToStartRegen)
+        if (health == maxHealth || regenActive != null)
         {
-            regenTimer = 0f;
+            regenStartTimer = 0f;
+            return;
+        }
+
+        regenStartTimer += Time.deltaTime;
+
+        if (regenStartTimer >= timeToStartRegen)
+        {
+            regenStartTimer = 0f;
             RegenHealth(regenDuration);
         }
     }
@@ -71,5 +71,5 @@ public class PlayerHealth : MonoBehaviour
         regenActive = null;
     }
 
-    
+
 }
