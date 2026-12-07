@@ -5,7 +5,7 @@ using UnityEngine.Events;
 
 
 
-[CreateAssetMenu(fileName = "Spell", menuName = "Spells/Spell")]
+[CreateAssetMenu(fileName = "Spell", menuName = "Spells/Spell", order = -1)]
 public class Spell : ScriptableObject
 {
     [SerializeField]

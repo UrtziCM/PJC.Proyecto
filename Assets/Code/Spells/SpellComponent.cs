@@ -35,13 +35,11 @@ public class SpellComponent : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        foreach (SpellCollisionEffect effect in spellInfo.CollisionEffects)
-            effect.Execute(spellInfo, collision);
-
-        Debug.Log(collision.collider.gameObject);
         if (collision.collider.gameObject != Caster)
         {
 
+            foreach (SpellCollisionEffect effect in spellInfo.CollisionEffects)
+                effect.Execute(spellInfo, collision);
             Destroy(gameObject);
         }
     }
