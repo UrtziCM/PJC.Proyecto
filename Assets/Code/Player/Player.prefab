@@ -176,6 +176,7 @@ GameObject:
   - component: {fileID: 8272481030749920889}
   - component: {fileID: 1070337929775906197}
   - component: {fileID: 1114592089836065208}
+  - component: {fileID: 7163435946520327640}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -340,6 +341,19 @@ MonoBehaviour:
   regenStartTimer: 0
   timeToStartRegen: 2
   regenDuration: 3
+--- !u!114 &7163435946520327640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7050662446692505475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0fffce19d409cf4abf5c494d0e4a41c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInvokePauseMenu
+  pauseMenu: {fileID: 0}
 --- !u!1001 &5960081760133150803
 PrefabInstance:
   m_ObjectHideFlags: 0
