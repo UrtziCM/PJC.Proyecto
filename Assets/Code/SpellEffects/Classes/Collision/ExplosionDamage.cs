@@ -10,11 +10,9 @@ public class ExplosionDamage : SpellCollisionEffect
     [SerializeField] private float minDmg = 0.1f;
     [SerializeField] private LayerMask entities;
 
-    private Vector3 center = Vector3.zero;
-
     public override void Execute(Spell info, Collision collision)
     {
-        center = collision.contacts[0].point; 
+        Vector3 center = collision.contacts[0].point; 
         Collider[] colliders = Physics.OverlapSphere(center, radius, entities);
         foreach (Collider col in colliders)
         {
@@ -32,12 +30,4 @@ public class ExplosionDamage : SpellCollisionEffect
         Debug.DrawRay(center, Vector3.up, Color.red, 100f);
     }
 
-    private void OnDrawGizmos()
-    {
-        if (center != Vector3.zero)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(center, radius);
-        }
-    }
 }
