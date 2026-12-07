@@ -13,7 +13,7 @@ public class PlayerMovement : MonoBehaviour
     Vector3 direction;
     Vector2 lookDelta;
     [SerializeField]
-    float speed;
+    public float speed;
     float maxSpeed;
     [SerializeField]
     private float runningMultiplier;
