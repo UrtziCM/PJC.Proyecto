@@ -10,6 +10,8 @@ public class PauseMenu : MonoBehaviour
     [SerializeField]
     MenuButton exitButton;
 
+    public delegate bool PauseMenuAction(bool isPaused);
+    public event PauseMenuAction OnPauseMenuOpened;
     private void Start()
     {
         EventSystem.current.SetSelectedGameObject(continueButton.gameObject);
@@ -30,14 +32,19 @@ public class PauseMenu : MonoBehaviour
     {
         Time.timeScale = 1;
         gameObject.SetActive(false);
+        OnPauseMenuOpened?.Invoke(false);
     }
     void GoToMainMenu()
     {
-        //Time.timeScale = 1;
-        //SceneManager.LoadScene("MainMenu");
+        Time.timeScale = 1;
+        SceneManager.LoadScene("MainMenu");
     }
     void ExitGame()
     {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 }

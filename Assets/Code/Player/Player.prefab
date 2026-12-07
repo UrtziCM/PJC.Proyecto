@@ -353,7 +353,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0fffce19d409cf4abf5c494d0e4a41c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInvokePauseMenu
-  pauseMenu: {fileID: 0}
+  pauseMenu: {fileID: 3999999615785343903, guid: 7d4369451f82c2449820773ab7cba1e4, type: 3}
+  eventSystem: {fileID: 5351127793301942019, guid: 66aacc44ee25fea43a22960adac470e3, type: 3}
 --- !u!1001 &5960081760133150803
 PrefabInstance:
   m_ObjectHideFlags: 0
