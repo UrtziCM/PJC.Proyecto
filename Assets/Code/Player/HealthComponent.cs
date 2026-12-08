@@ -41,7 +41,7 @@ public class HealthComponent : MonoBehaviour
         if (regenStartTimer >= timeToStartRegen)
         {
             regenStartTimer = 0f;
-            RegenHealth(regenDuration);
+            StartCoroutine(RegenHealth(regenDuration));
         }
     }
 

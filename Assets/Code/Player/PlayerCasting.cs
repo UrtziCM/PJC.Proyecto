@@ -9,6 +9,8 @@ public class PlayerCasting : MonoBehaviour
     [SerializeField]
     Spell[] spells;
     int selectedSpell;
+    [SerializeField]
+    private float spellCastDistance;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,7 +29,7 @@ public class PlayerCasting : MonoBehaviour
     {
         GameObject spell = Instantiate(spellPrefab);
         spell.transform.forward = movement.head.transform.forward;
-        spell.transform.position = movement.head.transform.position + movement.head.transform.forward * .25f;
+        spell.transform.position = movement.head.transform.position + movement.head.transform.forward * spellCastDistance;
         SpellComponent sc = spell.GetComponent<SpellComponent>();
         sc.spellInfo = spells[selectedSpell];
         sc.Caster = gameObject;

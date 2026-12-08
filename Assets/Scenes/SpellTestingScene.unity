@@ -128,16 +128,28 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1070337929775906197, guid: 118ae74485547454993331812929798c, type: 3}
+      propertyPath: spellCastDistance
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070337929775906197, guid: 118ae74485547454993331812929798c, type: 3}
       propertyPath: spells.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1070337929775906197, guid: 118ae74485547454993331812929798c, type: 3}
       propertyPath: 'spells.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 88943304397699e4f99a935ddd43e75f, type: 2}
+      objectReference: {fileID: 11400000, guid: 62a5885bfd30a39459ba37a9e1ab4687, type: 2}
     - target: {fileID: 1114592089836065208, guid: 118ae74485547454993331812929798c, type: 3}
       propertyPath: canRegen
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3065050259231474123, guid: 118ae74485547454993331812929798c, type: 3}
+      propertyPath: m_UseGravity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3065050259231474123, guid: 118ae74485547454993331812929798c, type: 3}
+      propertyPath: m_LinearDamping
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6600166938131756925, guid: 118ae74485547454993331812929798c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -179,9 +191,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6861899549198422074, guid: 118ae74485547454993331812929798c, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 13400000, guid: 687dd09a4f5772041835953913c6bcf5, type: 2}
+    - target: {fileID: 6861899549198422074, guid: 118ae74485547454993331812929798c, type: 3}
+      propertyPath: m_IncludeLayers.m_Bits
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7050662446692505475, guid: 118ae74485547454993331812929798c, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7050662446692505475, guid: 118ae74485547454993331812929798c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8272481030749920889, guid: 118ae74485547454993331812929798c, type: 3}
+      propertyPath: speed
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8272481030749920889, guid: 118ae74485547454993331812929798c, type: 3}
+      propertyPath: gravity.y
+      value: -9.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
