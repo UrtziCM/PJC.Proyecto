@@ -11,6 +11,7 @@ public class InstantiateObject : SpellCollisionEffect
 
     public override void Execute(Spell info, Collision collision)
     {
-        Debug.DrawRay(collision.transform.position, collision.GetContact(0).normal, Color.red);
+        Debug.DrawRay(collision.GetContact(0).point, collision.GetContact(0).normal, Color.red, 100f);
+        Instantiate(objectPrefab, collision.GetContact(0).point, Quaternion.Euler(collision.GetContact(0).normal));
     }
 }
