@@ -96,7 +96,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
+  near clip plane: 0.01
   far clip plane: 1000
   field of view: 60
   orthographic: 0
@@ -369,6 +369,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
       propertyPath: m_Name
       value: Y Bot
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
       propertyPath: m_Controller
