@@ -7,6 +7,8 @@ public class PlayerCasting : MonoBehaviour
     GameObject spellPrefab;
     PlayerMovement movement;
     [SerializeField]
+    Spell primarySpell;
+    [SerializeField]
     Spell[] spells;
     int selectedSpell;
     [SerializeField]
@@ -27,13 +29,36 @@ public class PlayerCasting : MonoBehaviour
 
     public void OnShoot()
     {
-        GameObject spell = Instantiate(spellPrefab);
+        GameObject spell = Instantiate(spellPrefab, movement.head.transform.position + movement.head.transform.forward * spellCastDistance, Quaternion.identity);
         spell.transform.forward = movement.head.transform.forward;
         spell.transform.position = movement.head.transform.position + movement.head.transform.forward * spellCastDistance;
+        SpellComponent sc = spell.GetComponent<SpellComponent>();
+        sc.spellInfo = primarySpell;
+        sc.Caster = gameObject;
+        anim.CastBasic();
+    }
+
+    public void OnCast()
+    {
+        GameObject spell = Instantiate(spellPrefab, movement.head.transform.position + movement.head.transform.forward * spellCastDistance, Quaternion.identity);
+        spell.transform.forward = movement.head.transform.forward;
         SpellComponent sc = spell.GetComponent<SpellComponent>();
         sc.spellInfo = spells[selectedSpell];
         sc.Caster = gameObject;
         anim.CastBasic();
     }
 
+    public void OnNextSpell()
+    {
+        selectedSpell = mod(selectedSpell + 1, spells.Length);
+    }
+    public void OnPreviousSpell()
+    {
+        selectedSpell = mod(selectedSpell - 1, spells.Length);
+    }
+    int mod(int a, int b)
+    {
+        int r = a % b;
+        return r < 0 ? r + b : r;
+    }
 }
