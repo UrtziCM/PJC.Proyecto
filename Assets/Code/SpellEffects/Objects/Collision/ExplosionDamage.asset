@@ -17,4 +17,4 @@ MonoBehaviour:
   minDmg: 0.1
   entities:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8

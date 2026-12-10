@@ -22,7 +22,7 @@ public class SlownessExplosion : SpellCollisionEffect
                 float time = 0f;
                 while (time < slownessTime)
                 {
-                    movementComponent.speed = movementComponent.speed * slownessEffect;
+                    //movementComponent.speed = movementComponent.speed * slownessEffect;
                     time += Time.deltaTime;
                 }
             }

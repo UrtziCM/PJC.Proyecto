@@ -5,7 +5,7 @@ using UnityEngine;
 )]
 public class ExampleSpellCast : SpellEffect
 {
-    public override void Execute(Spell info)
+    public override void Execute(Spell info, GameObject caster)
     {
         Debug.Log("Example cast effect");
     }
