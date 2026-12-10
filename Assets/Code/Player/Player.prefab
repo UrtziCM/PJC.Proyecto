@@ -228,7 +228,7 @@ MonoBehaviour:
   m_DefaultControlScheme: 
   m_DefaultActionMap: Game
   m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 1191711909175497505}
 --- !u!114 &7658799374542039003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -253,9 +253,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ca51e353d378314e8aaf45a0666c594, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  moveSpeed: 6
+  gravity: -20
+  mass: 1
+  forceDamping: 5
   head: {fileID: 537687194873345750}
-  speed: 12
-  runningMultiplier: 2
   sensitivity: 90
 --- !u!114 &1070337929775906197
 MonoBehaviour:
@@ -270,7 +272,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   spellPrefab: {fileID: 8324339755044624164, guid: 2c00dfde26b2240439b404fbf5480a56, type: 3}
+  primarySpell: {fileID: 0}
   spells: []
+  spellCastDistance: 0
 --- !u!114 &1114592089836065208
 MonoBehaviour:
   m_ObjectHideFlags: 0
