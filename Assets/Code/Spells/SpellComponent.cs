@@ -47,7 +47,7 @@ public class SpellComponent : MonoBehaviour
     void Cast()
     {
         foreach (SpellEffect effect in spellInfo.CastEffects)
-            effect.Execute(spellInfo);
+            effect.Execute(spellInfo, Caster);
     }
 
 }
