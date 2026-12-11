@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class HealthComponent : MonoBehaviour
 {
@@ -15,7 +16,7 @@ public class HealthComponent : MonoBehaviour
     [SerializeField] private int timeToStartRegen = 2;
     [SerializeField] private int regenDuration = 3;
 
-    public event Action onDead;
+    public UnityEvent onDead;
     private Coroutine regenActive = null;
 
     void Start()

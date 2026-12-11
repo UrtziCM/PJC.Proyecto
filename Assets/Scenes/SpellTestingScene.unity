@@ -142,7 +142,7 @@ PrefabInstance:
     - target: {fileID: 1070337929775906197, guid: 118ae74485547454993331812929798c, type: 3}
       propertyPath: 'spells.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 62a5885bfd30a39459ba37a9e1ab4687, type: 2}
+      objectReference: {fileID: 11400000, guid: 88943304397699e4f99a935ddd43e75f, type: 2}
     - target: {fileID: 1070337929775906197, guid: 118ae74485547454993331812929798c, type: 3}
       propertyPath: 'spells.Array.data[1]'
       value: 
@@ -155,10 +155,6 @@ PrefabInstance:
       propertyPath: 'spells.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: 62a5885bfd30a39459ba37a9e1ab4687, type: 2}
-    - target: {fileID: 1114592089836065208, guid: 118ae74485547454993331812929798c, type: 3}
-      propertyPath: canRegen
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3065050259231474123, guid: 118ae74485547454993331812929798c, type: 3}
       propertyPath: m_UseGravity
       value: 1

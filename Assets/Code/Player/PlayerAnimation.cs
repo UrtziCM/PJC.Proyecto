@@ -20,9 +20,12 @@ public class PlayerAnimation : MonoBehaviour
             if (rb.gameObject == gameObject)
                 continue;
             ragdollRbs.Add(rb);
+            rb.isKinematic = true;
+            rb.useGravity = false;
             Collider collider = rb.GetComponent<Collider>();
             ragdollColliders.Add(collider);
             collider.enabled = false;
+
         }
     }
 
