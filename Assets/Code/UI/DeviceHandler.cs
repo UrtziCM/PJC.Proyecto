@@ -15,10 +15,6 @@ public class DeviceHandler : MonoBehaviour
     }
     void OnDeviceRegained()
     {
-        if (InputSystem.devices.OfType<Gamepad>().Count() < 2)
-        {
-            return;
-        }
         deviceHandler.SetActive(false);
         OnDeviceLostEvent?.Invoke(false);
     }
