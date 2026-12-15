@@ -4,19 +4,20 @@ using UnityEngine;
 
 public class GravityArea : MonoBehaviour
 {
-    [SerializeField] float radius = 5f;
+    [SerializeField] float radius = 10f;
     [SerializeField] float gravityDuration = 5f;
+    [SerializeField] float antigravityForce = 100;
     GameObject gravityAreaInstance;
     private void Start()
     {
-        this.transform.localScale = new Vector3(radius, radius, radius);
+        this.GetComponent<SphereCollider>().radius = radius;
         StartCoroutine(TimeToLive());
     }
     private void OnTriggerStay(Collider other)
     {
-        if (other.TryGetComponent(out Rigidbody rb))
+        if (other.TryGetComponent(out CharacterController characterController))
         {
-            rb.AddForce(Vector3.up * 10 * Time.fixedDeltaTime, ForceMode.Force);
+            characterController.Move(Vector3.up * antigravityForce * Time.deltaTime);
         }
     }
     IEnumerator TimeToLive()
