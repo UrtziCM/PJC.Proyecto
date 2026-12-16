@@ -7,9 +7,15 @@ public class PlayerRespawn : MonoBehaviour
 
     public void Respawn(Vector3 pos)
     {
-        // Open Respawn menu
-        // Remove ragdoll
+        RespawnStation station = GameState.instance.GetRespawn(this, GameState.instance.CurrentLevel);
+
+        // TODO: Open Respawn menu
         // Move player
         // allow input?
+        GetComponent<PlayerMovement>().Respawn(station.GetRespawnPosition());
+        // Remove ragdoll
+        GetComponent<PlayerAnimation>().SetRagdoll(false);
+        
+
     }
 }
