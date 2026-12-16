@@ -25,6 +25,18 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _verticalVelocity;
     private Vector3 _impactForce;
 
+    public bool isDead;
+
+    public void Die()
+    {
+        isDead = true;
+    }
+
+    public void Respawn(Vector3 position)
+    {
+        _controller.transform.position = position;
+        isDead = false;
+    }
 
     private void Awake()
     {
@@ -34,6 +46,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (isDead)
+            return;
+
         HandleLook();
         HandleMovementAndGravity();
         ApplyExternalForces();

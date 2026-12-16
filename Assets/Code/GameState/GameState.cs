@@ -26,7 +26,7 @@ public class GameState : MonoBehaviour
             player.Respawn(rs.GetRespawnPosition());
     }
 
-    private RespawnStation GetRespawn(PlayerRespawn player, int level)
+    public RespawnStation GetRespawn(PlayerRespawn player, int level)
     {
         foreach (RespawnStation spawner in spawns)
         {
