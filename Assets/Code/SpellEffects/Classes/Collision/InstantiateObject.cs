@@ -11,7 +11,13 @@ public class InstantiateObject : SpellCollisionEffect
 
     public override void Execute(Spell info, Collision collision)
     {
+        if (objectPrefab == null)
+        {
+            return;
+        }
+
         Debug.DrawRay(collision.GetContact(0).point, collision.GetContact(0).normal, Color.red, 100f);
-        Instantiate(objectPrefab, collision.GetContact(0).point, Quaternion.Euler(collision.GetContact(0).normal));
+        GameObject instance = Instantiate(objectPrefab, collision.GetContact(0).point, Quaternion.Euler(collision.GetContact(0).normal));
+        Destroy(instance, objectLifeTime);
     }
 }
