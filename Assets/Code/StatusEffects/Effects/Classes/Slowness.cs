@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Slowness", menuName = "StatusEffects/Effects/Slowness")]
 public class Slowness : Effect
 {
-    public float value = 0.5f;
+    public float value = -0.5f;
 
     public override void OnApply(StatusEffect info, GameObject target)
     {
