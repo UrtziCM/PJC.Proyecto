@@ -1,9 +1,9 @@
 using UnityEngine;
 [CreateAssetMenu(
-    fileName = "SlownessExplosion",
-    menuName = "Spells/CollisionEffect/SlownessExplosion"
+    fileName = "EffectExplosion",
+    menuName = "Spells/CollisionEffect/EffectExplosion"
 )]
-public class SlownessExplosion : SpellCollisionEffect
+public class EffectExplosion : SpellCollisionEffect
 {
     [SerializeField] private float radius = 3f;
     [SerializeField] private StatusEffect status;
