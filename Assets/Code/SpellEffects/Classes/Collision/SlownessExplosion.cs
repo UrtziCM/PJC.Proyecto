@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 [CreateAssetMenu(
     fileName = "SlownessExplosion",
@@ -7,23 +6,28 @@ using UnityEngine;
 public class SlownessExplosion : SpellCollisionEffect
 {
     [SerializeField] private float radius = 3f;
-    [SerializeField] private float slownessEffect = 0.5f;
-    [SerializeField] private float slownessTime = 4f;
+    [SerializeField] private StatusEffect status;
     [SerializeField] private LayerMask entities;
 
     public override void Execute(Spell info, Collision collision)
     {
+        if (status == null)
+        {
+            return;
+        }
+
         Vector3 center = collision.contacts[0].point;
         Collider[] colliders = Physics.OverlapSphere(center, radius, entities);
+
         foreach (Collider col in colliders)
         {
-            if (col.TryGetComponent(out PlayerMovement movementComponent))
+            if (col.TryGetComponent(out StatusEffectManager statusEffectManager))
             {
-                float time = 0f;
-                while (time < slownessTime)
+                StatusEffectManager manager = col.GetComponentInParent<StatusEffectManager>();
+
+                if (manager != null)
                 {
-                    //movementComponent.speed = movementComponent.speed * slownessEffect;
-                    time += Time.deltaTime;
+                    manager.Apply(status);
                 }
             }
         }
