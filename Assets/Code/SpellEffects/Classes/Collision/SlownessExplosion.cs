@@ -23,12 +23,7 @@ public class SlownessExplosion : SpellCollisionEffect
         {
             if (col.TryGetComponent(out StatusEffectManager statusEffectManager))
             {
-                StatusEffectManager manager = col.GetComponentInParent<StatusEffectManager>();
-
-                if (manager != null)
-                {
-                    manager.Apply(status);
-                }
+                statusEffectManager.Apply(status);
             }
         }
         Debug.DrawRay(center, Vector3.up, Color.purple, 100f);
