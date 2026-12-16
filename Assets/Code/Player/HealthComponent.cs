@@ -15,6 +15,10 @@ public class HealthComponent : MonoBehaviour
     [SerializeField] private int timeToStartRegen = 2;
     [SerializeField] private int regenDuration = 3;
 
+    [Header("Status Modifiers")]
+    public float takeDmgModifier = 0f;
+
+
     public event Action onDead;
     private Coroutine regenActive = null;
 
@@ -41,7 +45,7 @@ public class HealthComponent : MonoBehaviour
         if (regenStartTimer >= timeToStartRegen)
         {
             regenStartTimer = 0f;
-            StartCoroutine(RegenHealth(regenDuration));
+            regenActive = StartCoroutine(RegenHealth(regenDuration));
         }
     }
 
@@ -50,9 +54,11 @@ public class HealthComponent : MonoBehaviour
         if (regenActive != null)
         {
             StopCoroutine(regenActive);
+            regenActive = null;
         }
 
-        health -= dmgAmount;
+        regenStartTimer = 0f;
+        health -= dmgAmount * Mathf.Max(0f, 1f + takeDmgModifier);
 
         if (health <= 0)
         {
