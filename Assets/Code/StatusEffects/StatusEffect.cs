@@ -10,7 +10,7 @@ public enum AcumulationMode
     Ignore,
 
 }
-[CreateAssetMenu(fileName = "StatusEfect", menuName = "StatusEfects/Staus Effect", order = -1)]
+[CreateAssetMenu(fileName = "StatusEffect", menuName = "StatusEffects/Staus Effect", order = -1)]
 public class StatusEffect : ScriptableObject
 {
     public string effectName;
