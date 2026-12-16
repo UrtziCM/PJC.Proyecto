@@ -9,11 +9,13 @@ public class StatusEffectManager : MonoBehaviour
     {
         public StatusEffect effect;
         public float timeLeft;
+        public float elapsed;
 
         public ActiveEffect(StatusEffect effect, float timeLeft)
         {
             this.effect = effect;
             this.timeLeft = timeLeft;
+            this.elapsed = 0f;
         }
     }
 
@@ -57,11 +59,14 @@ public class StatusEffectManager : MonoBehaviour
         for (int i = activeEffects.Count - 1; i >= 0; i--)
         {
             ActiveEffect active = activeEffects[i];
-            active.effect.Tick(gameObject, Time.deltaTime);
+            active.elapsed += Time.deltaTime;
+            active.effect.Tick(gameObject, Time.deltaTime, active.elapsed);
             active.timeLeft -= Time.deltaTime;
 
             if (active.timeLeft <= 0f)
+            {
                 RemoveEffect(i);
+            }
         }
     }
 

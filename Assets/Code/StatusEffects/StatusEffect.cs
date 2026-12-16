@@ -27,11 +27,11 @@ public class StatusEffect : ScriptableObject
         }
     }
     //Cada frame
-    public void Tick(GameObject target, float deltaTime) 
+    public void Tick(GameObject target, float deltaTime, float elapsedTime) 
     {
         foreach (Effect effect in effects)
         {
-            effect.OnTick(this, target, deltaTime);
+            effect.OnTick(this, target, deltaTime, elapsedTime);
         }
     }
     //Al terminar
