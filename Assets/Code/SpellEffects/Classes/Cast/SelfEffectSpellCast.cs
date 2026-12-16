@@ -1,9 +1,9 @@
 using UnityEngine;
 [CreateAssetMenu(
-    fileName ="Speed", // Cambiar example por el nombre de hechizo
-    menuName = "Spells/CastEffect/Speed" // Cambiar example por el nombre de hechizo
+    fileName ="SelfEffect", // Cambiar example por el nombre de hechizo
+    menuName = "Spells/CastEffect/SelfEffect" // Cambiar example por el nombre de hechizo
 )]
-public class SpeedSpellCast : SpellEffect
+public class SelfEffectSpellCast : SpellEffect
 {
     [SerializeField] StatusEffect status;
 

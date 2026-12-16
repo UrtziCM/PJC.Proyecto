@@ -10,6 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 86e96bdbfb89cfb4ca8fe0e459aee9d0, type: 3}
-  m_Name: Speed
-  m_EditorClassIdentifier: Assembly-CSharp::SpeedSpellCast
+  m_Name: SpeedUp
+  m_EditorClassIdentifier: Assembly-CSharp::SelfEffectSpellCast
   status: {fileID: 11400000, guid: d7f643da7508a944abae096c4a13fd78, type: 2}
