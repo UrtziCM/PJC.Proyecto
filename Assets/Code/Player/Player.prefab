@@ -299,6 +299,7 @@ MonoBehaviour:
   regenStartTimer: 0
   timeToStartRegen: 2
   regenDuration: 3
+<<<<<<< HEAD
 --- !u!114 &2744657822428299613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -326,6 +327,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInvokePauseMenu
   pauseMenu: {fileID: 3999999615785343903, guid: 7d4369451f82c2449820773ab7cba1e4, type: 3}
   eventSystem: {fileID: 5351127793301942019, guid: 66aacc44ee25fea43a22960adac470e3, type: 3}
+=======
+>>>>>>> ff8cea4bb7e9d39adf68d8c61f1163fa3d90748c
   onDead:
     m_PersistentCalls:
       m_Calls:
@@ -543,6 +546,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
       propertyPath: m_Enabled
