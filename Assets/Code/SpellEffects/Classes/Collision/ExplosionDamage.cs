@@ -14,8 +14,10 @@ public class ExplosionDamage : SpellCollisionEffect
     {
         Vector3 center = collision.contacts[0].point; 
         Collider[] colliders = Physics.OverlapSphere(center, radius, entities);
+        Debug.Log("Fireball exploded");
         foreach (Collider col in colliders)
         {
+            Debug.Log(col.gameObject);
             //HealthComponent objectHP = col.GetComponentInParent<HealthComponent>();
             //if (objectHP == null) continue;
             if (col.TryGetComponent(out HealthComponent objectHP))

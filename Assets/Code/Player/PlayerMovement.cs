@@ -1,45 +1,72 @@
-using NUnit.Framework;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(PlayerInput), typeof(Rigidbody))]
+[RequireComponent(typeof(CharacterController), typeof(PlayerInput))]
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Movement Settings")]
+    [SerializeField] private float baseMoveSpeed = 6f;
+    [SerializeField] private float baseGravity = -20f;
+
+    [Header("Force / Impact Settings")]
+    [SerializeField] private float mass = 1f;
+    [SerializeField] private float forceDamping = 5f;
+
+    [Header("Stats Modifiers")]
+    public float speedModifier = 0f;
+    public float gravityModifier = 0f;
+
+    private float moveSpeed
+    {
+        get { return baseMoveSpeed * Mathf.Max(0f, 1f + speedModifier); }
+    }
+
+    private float gravity
+    {
+        get { return baseGravity * Mathf.Max(0f, 1f + gravityModifier); }
+    }
+
     [SerializeField]
     public GameObject head;
-    Rigidbody rb;
-    Vector3 direction;
     Vector2 lookDelta;
     [SerializeField]
-    float speed;
-    float maxSpeed;
-    [SerializeField]
-    private float runningMultiplier;
-    bool running = false;
-
-    [SerializeField]
     private float sensitivity;
-
-    PlayerAnimation anim;
-
     Vector2 rotation = Vector2.zero;
+    PlayerAnimation _anim;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private CharacterController _controller;
+    private Vector2 _moveInput;
+    private Vector3 _verticalVelocity;
+    private Vector3 _impactForce;
+
+
+    private void Awake()
     {
-        rb = GetComponent<Rigidbody>();
-        anim = GetComponent<PlayerAnimation>();
-        maxSpeed = speed * runningMultiplier;
+        _controller = GetComponent<CharacterController>();
+        _anim = GetComponent<PlayerAnimation>();
+    }
 
-        anim.SetRagdoll(false);
+    private void Update()
+    {
+        HandleLook();
+        HandleMovementAndGravity();
+        ApplyExternalForces();
+        _anim.SetSpeed(Vector2.right * _moveInput.x + Vector2.up * _moveInput.y);
+    }
+
+    void HandleLook()
+    {
+        rotation.y += lookDelta.x * sensitivity * Time.deltaTime;
+        rotation.x -= lookDelta.y * sensitivity * Time.deltaTime;
+
+        rotation.x = Mathf.Clamp(rotation.x, -90, 89.9f);
+        head.transform.localRotation = Quaternion.Euler(rotation.x, 0, 0);
+        transform.rotation = Quaternion.Euler(0, rotation.y, 0);
     }
 
     public void OnMove(InputValue value)
     {
-        Vector2 input = value.Get<Vector2>();
-        direction = new Vector3(input.x, 0, input.y);
+        _moveInput = value.Get<Vector2>();
     }
 
     public void OnLook(InputValue value)
@@ -47,23 +74,45 @@ public class PlayerMovement : MonoBehaviour
         Vector2 input = value.Get<Vector2>();
         lookDelta = input;
     }
-
-    // Update is called once per frame
-    void Update()
+    
+    private void HandleMovementAndGravity()
     {
-        rotation.y += lookDelta.x * sensitivity * Time.deltaTime;
-        rotation.x -= lookDelta.y * sensitivity * Time.deltaTime;
+        if (_controller.isGrounded && _verticalVelocity.y < 0)
+        {
+            _verticalVelocity.y = -2f;
+        }
+        Vector3 move = transform.right * _moveInput.x + transform.forward * _moveInput.y;
+        _verticalVelocity.y += gravity * Time.deltaTime;
 
-        rotation.x = Mathf.Clamp(rotation.x, -90, 90);
-        head.transform.localRotation = Quaternion.Euler(rotation.x, 0, 0);
-        transform.rotation = Quaternion.Euler(0, rotation.y, 0);
+        Vector3 finalVelocity = (move * moveSpeed) + _verticalVelocity + _impactForce;
+        _controller.Move(finalVelocity * Time.deltaTime);
     }
 
-    private void FixedUpdate()
+    private void ApplyExternalForces()
     {
-        var speedCurrent = rb.linearVelocity.magnitude;
-        Vector3 flatForward = new Vector3(head.transform.forward.x, 0, head.transform.forward.z);
-        rb.linearVelocity = (Quaternion.LookRotation(flatForward) * direction * (!running ? speed : maxSpeed)) + (9.8f * rb.mass * Vector3.down);
-        anim.SetSpeed(Vector2.right * direction.x + Vector2.up * direction.z);
+        if (_impactForce.magnitude > 0.2f)
+        {
+            _impactForce = Vector3.Lerp(_impactForce, Vector3.zero, forceDamping * Time.deltaTime);
+        }
+        else
+        {
+            _impactForce = Vector3.zero;
+        }
+    }
+
+    public void AddForce(Vector3 direction, float magnitude)
+    {
+        direction.Normalize();
+
+        if (direction.y < 0)
+        {
+            direction.y = -direction.y;
+        }
+        if (direction.y > 0)
+        {
+            _verticalVelocity.y += (direction.y * magnitude) / mass;
+            direction.y = 0;
+        }
+        _impactForce += (direction * magnitude) / mass;
     }
 }
