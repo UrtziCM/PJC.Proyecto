@@ -177,7 +177,6 @@ GameObject:
   - component: {fileID: 2744657822428299613}
   - component: {fileID: 634231049625758037}
   - component: {fileID: 3441848119156318251}
-  - component: {fileID: 8180171794552405492}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -263,7 +262,6 @@ MonoBehaviour:
   forceDamping: 5
   head: {fileID: 537687194873345750}
   sensitivity: 180
-  isDead: 0
 --- !u!114 &1070337929775906197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -301,37 +299,6 @@ MonoBehaviour:
   regenStartTimer: 0
   timeToStartRegen: 2
   regenDuration: 3
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-  onDead:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8272481030749920889}
-        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
-        m_MethodName: Die
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 7658799374542039003}
-        m_TargetAssemblyTypeName: PlayerAnimation, Assembly-CSharp
-        m_MethodName: SetRagdoll
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
->>>>>>> temp/death-changes
 --- !u!114 &2744657822428299613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -359,26 +326,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInvokePauseMenu
   pauseMenu: {fileID: 3999999615785343903, guid: 7d4369451f82c2449820773ab7cba1e4, type: 3}
   eventSystem: {fileID: 5351127793301942019, guid: 66aacc44ee25fea43a22960adac470e3, type: 3}
-<<<<<<< HEAD
-=======
->>>>>>> ff8cea4bb7e9d39adf68d8c61f1163fa3d90748c
-  onDead:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7658799374542039003}
-        m_TargetAssemblyTypeName: PlayerAnimation, Assembly-CSharp
-        m_MethodName: SetRagdoll
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-=======
->>>>>>> temp/death-changes
 --- !u!143 &3441848119156318251
 CharacterController:
   m_ObjectHideFlags: 0
@@ -404,19 +351,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &8180171794552405492
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7050662446692505475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d7727179e9edc24992bbb67ba2bbdb7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
-  playerType: 0
 --- !u!1001 &1865260372660261781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -594,14 +528,6 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
       propertyPath: m_Layer
       value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 5866666021909216657, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5866666021909216657, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
-      propertyPath: m_Enabled
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 60dbdb94c6089b64bb18bbd708e92ab0, type: 3}
       propertyPath: m_Controller
