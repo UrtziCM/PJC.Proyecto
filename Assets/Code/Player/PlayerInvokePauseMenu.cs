@@ -7,14 +7,16 @@ public class PlayerInvokePauseMenu : MonoBehaviour
 {
     [SerializeField]
     private GameObject pauseMenu;
+
+    [SerializeField]
+    GameObject playerCamera;
     bool isPaused = false;
     bool hasLostDevice = false; 
     DeviceHandler deviceHandler;
-    public static bool GameIsPaused { get { return Time.deltaTime == 0f; } }
+
 
     private void Start()
     {
-        pauseMenu = Instantiate(pauseMenu, Vector3.zero, Quaternion.identity);
         pauseMenu.SetActive(false);
         pauseMenu.GetComponent<PauseMenu>().OnPauseMenuOpened += OnPauseMenuOpened;
         deviceHandler = GetComponent<DeviceHandler>();
@@ -26,13 +28,19 @@ public class PlayerInvokePauseMenu : MonoBehaviour
         deviceHandler.OnDeviceLostEvent -= HasDeviceLost;
         
     }
-    void OnPause(InputValue value)
+    public void OnPause()
     {
-        if (!hasLostDevice || !GameIsPaused)
+        if (isPaused) //Entrar es al quitar pausa
         {
-            isPaused = value.Get<float>() > 0 && !isPaused;
-            Time.timeScale = isPaused ? 0 : 1;
-            pauseMenu.SetActive(isPaused);
+            isPaused = false;
+            pauseMenu.SetActive(false);
+            Time.timeScale = 1;
+        }
+        else //Poner pausa
+        {
+            isPaused = true;
+            pauseMenu.SetActive(true);
+            Time.timeScale = 0;
         }
     }
     bool OnPauseMenuOpened(bool hasPaused)
@@ -42,7 +50,7 @@ public class PlayerInvokePauseMenu : MonoBehaviour
     }
     void HasDeviceLost(bool _hasLostDevice)
     {
-        if (GameIsPaused) return;
+        //if (GameIsPaused) return;
         hasLostDevice = _hasLostDevice;
         isPaused = true;
         Time.timeScale = 0;
