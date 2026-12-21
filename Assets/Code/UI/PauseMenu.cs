@@ -31,7 +31,7 @@ public class PauseMenu : MonoBehaviour
     public void PauseGame(bool isPaused)
     {
         OnPauseMenuOpened?.Invoke(isPaused);
-        Time.timeScale = 0;
+        Time.timeScale = isPaused ? 0 : 1;
         this.gameObject.SetActive(isPaused);
     }
     void ContinueGame()
