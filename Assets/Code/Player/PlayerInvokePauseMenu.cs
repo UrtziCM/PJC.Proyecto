@@ -21,7 +21,7 @@ public class PlayerInvokePauseMenu : MonoBehaviour
         deviceHandler = GetComponent<DeviceHandler>();
         deviceHandler.OnDeviceLostEvent += HasDeviceLost;
     }
-    private void OnDisable()
+    private void OnDestroy()
     {
         pauseMenu.GetComponent<PauseMenu>().OnPauseMenuOpened -= OnPauseMenuOpened;
         deviceHandler.OnDeviceLostEvent -= HasDeviceLost;
