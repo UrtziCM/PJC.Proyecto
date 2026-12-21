@@ -173,10 +173,10 @@ GameObject:
   - component: {fileID: 7658799374542039003}
   - component: {fileID: 8272481030749920889}
   - component: {fileID: 1070337929775906197}
-  - component: {fileID: 1114592089836065208}
   - component: {fileID: 2744657822428299613}
   - component: {fileID: 634231049625758037}
   - component: {fileID: 3441848119156318251}
+  - component: {fileID: 4892423486437512187}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -256,10 +256,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ca51e353d378314e8aaf45a0666c594, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 8
-  gravity: -20
+  baseMoveSpeed: 6
+  baseGravity: -20
   mass: 1
   forceDamping: 5
+  speedModifier: 0
+  gravityModifier: 0
   head: {fileID: 537687194873345750}
   sensitivity: 180
 --- !u!114 &1070337929775906197
@@ -281,24 +283,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 62a5885bfd30a39459ba37a9e1ab4687, type: 2}
   - {fileID: 11400000, guid: 62a5885bfd30a39459ba37a9e1ab4687, type: 2}
   spellCastDistance: 0.75
---- !u!114 &1114592089836065208
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7050662446692505475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29ad72313518a5345bbe97d43520fee6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
-  health: 1
-  maxHealth: 1
-  canRegen: 1
-  regenStartTimer: 0
-  timeToStartRegen: 2
-  regenDuration: 3
 --- !u!114 &2744657822428299613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351,6 +335,18 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &4892423486437512187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7050662446692505475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9de2f6552d2a584a9f91a4c7729ce82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FocusLostEvent
 --- !u!1001 &1865260372660261781
 PrefabInstance:
   m_ObjectHideFlags: 0
