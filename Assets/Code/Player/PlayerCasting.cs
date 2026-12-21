@@ -9,7 +9,7 @@ public class PlayerCasting : MonoBehaviour
     [SerializeField]
     Spell primarySpell;
     [SerializeField]
-    Spell[] spells;
+    public Spell[] spells;
     int selectedSpell;
     [SerializeField]
     private float spellCastDistance;
