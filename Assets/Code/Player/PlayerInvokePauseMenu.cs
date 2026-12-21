@@ -47,4 +47,8 @@ public class PlayerInvokePauseMenu : MonoBehaviour
         Time.timeScale = 0;
         pauseMenu.SetActive(isPaused);
     }
+    public GameObject GetPauseMenu()
+    {
+        return pauseMenu;
+    }
 }
