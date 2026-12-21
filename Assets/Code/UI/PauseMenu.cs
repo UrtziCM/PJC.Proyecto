@@ -28,6 +28,12 @@ public class PauseMenu : MonoBehaviour
         mainMenuButton.OnClicked -= GoToMainMenu;
         exitButton.OnClicked -= ExitGame;
     }
+    public void PauseGame(bool isPaused)
+    {
+        OnPauseMenuOpened?.Invoke(isPaused);
+        Time.timeScale = 0;
+        this.gameObject.SetActive(isPaused);
+    }
     void ContinueGame()
     {
         Time.timeScale = 1;
