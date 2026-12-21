@@ -1492,6 +1492,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 88943304397699e4f99a935ddd43e75f, type: 2}
   - {fileID: 11400000, guid: e693e7206116ebe448e567fc78156ada, type: 2}
   - {fileID: 11400000, guid: 62a5885bfd30a39459ba37a9e1ab4687, type: 2}
+  - {fileID: 11400000, guid: bcb635d496a4adb40a7eacebacdc50ba, type: 2}
+  - {fileID: 11400000, guid: fd721193badb2e0489a9d805eb5cafbb, type: 2}
+  - {fileID: 11400000, guid: 6e669fe78aac4054dac1a0c45b22ab98, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   playerCasting: {fileID: 0}
   SpellName1: {fileID: 6599440009289607836}
   SpellName2: {fileID: 282939436957907368}
