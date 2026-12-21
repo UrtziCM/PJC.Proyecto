@@ -254,7 +254,6 @@ GameObject:
   - component: {fileID: 8272481030749920889}
   - component: {fileID: 1070337929775906197}
   - component: {fileID: 2744657822428299613}
-  - component: {fileID: 634231049625758037}
   - component: {fileID: 3441848119156318251}
   - component: {fileID: 4892423486437512187}
   m_Layer: 3
@@ -378,19 +377,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeviceHandler
   deviceHandler: {fileID: 1560190380777599486, guid: cf671fd370a17104d93b4c2907818132, type: 3}
---- !u!114 &634231049625758037
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7050662446692505475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0fffce19d409cf4abf5c494d0e4a41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInvokePauseMenu
-  pauseMenu: {fileID: 3999999615785343903, guid: 7d4369451f82c2449820773ab7cba1e4, type: 3}
 --- !u!143 &3441848119156318251
 CharacterController:
   m_ObjectHideFlags: 0
