@@ -7,14 +7,11 @@ public class PlayerInvokePauseMenu : MonoBehaviour
 {
     [SerializeField]
     private GameObject pauseMenu;
-    [SerializeField]
-    private GameObject eventSystem;
     bool isPaused = false;
     bool hasLostDevice = false;
     DeviceHandler deviceHandler;
     private void Start()
-    {
-        Instantiate(eventSystem, Vector3.zero, Quaternion.identity);
+    { 
         pauseMenu = Instantiate(pauseMenu, Vector3.zero, Quaternion.identity);
         pauseMenu.SetActive(false);
         pauseMenu.GetComponent<PauseMenu>().OnPauseMenuOpened += OnPauseMenuOpened;

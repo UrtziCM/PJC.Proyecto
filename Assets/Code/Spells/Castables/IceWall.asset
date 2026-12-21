@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spell
   manaCost: 0
   damage: 0
-  cooldown: 0
-  speed: 0
+  cooldown: 4
+  speed: 10
   CollisionEffects:
   - {fileID: 11400000, guid: 67a38ba7949b3ed4ea4749330a0bc6dd, type: 2}
   CastEffects:

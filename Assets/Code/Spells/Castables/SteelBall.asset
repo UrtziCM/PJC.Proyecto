@@ -17,4 +17,5 @@ MonoBehaviour:
   cooldown: 0
   speed: 0
   CollisionEffects: []
-  CastEffects: []
+  CastEffects:
+  - {fileID: 11400000, guid: d69efbc845e1f62478f7aa31efecccc1, type: 2}
