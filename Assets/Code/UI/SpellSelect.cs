@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -7,7 +8,8 @@ public class SpellSelect : MonoBehaviour
 {
     [SerializeReference] public List<Spell> Spells;
     [SerializeField] PlayerCasting playerCasting;
-
+    public static int jugadoresListos = 0;
+    public bool listo = false;
 
     private int currentSpellIndex1 = 0;
     private int currentSpellIndex2 = 0;
@@ -23,7 +25,7 @@ public class SpellSelect : MonoBehaviour
         playerCasting = GetComponentInParent<PlayerCasting>();
     }
 
-    private void FixedUpdate()
+    void Update()
     {
         //chapuza mesopotamica pero no se me ocurre otra forma de hacerlo ahora para que loopee
         if (currentSpellIndex1 >= Spells.Count)
@@ -46,9 +48,16 @@ public class SpellSelect : MonoBehaviour
 
     public void ReadySpells()
     {
+        if (listo) return; 
+
         playerCasting.spells[0] = Spells[currentSpellIndex1];
         playerCasting.spells[1] = Spells[currentSpellIndex2];
         playerCasting.spells[2] = Spells[currentSpellIndex3];
+
+        listo = true;
+        jugadoresListos++;
+
+        this.gameObject.SetActive(false);
     }
 
     public void NextSpell1()
