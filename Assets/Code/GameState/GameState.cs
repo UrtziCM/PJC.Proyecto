@@ -46,13 +46,12 @@ public class GameState : MonoBehaviour
 
     public RespawnStation GetRespawn(PlayerRespawn player, int level)
     {
-        foreach (RespawnStation spawner in spawns)
+        foreach (RespawnStation spawner in FindObjectsByType<RespawnStation>(FindObjectsSortMode.None))
         {
             if (spawner.level == level && spawner.player == player.playerType)
             {
                 return spawner;
             }
-
         }
         return null;
     }

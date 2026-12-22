@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Rooms
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Rooms
+  m_GUID: ac34c4e8cca9d134787874fe7ca3ff42
+  m_SerializeEntries:
+  - m_GUID: 1a8dd7abf8716d142a9f347d05fc4c4c
+    m_Address: Assets/Rooms/Room2.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ee3a9e7904f1c147a8bc111b79b68a0
+    m_Address: Assets/Rooms/Room3.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 698f478df23c69640b1ad116e9f71932
+    m_Address: Assets/Rooms/Room1.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d716ff5ee0caff4abd294df3d65cd7a
+    m_Address: Assets/Rooms/Room5.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b650ad1b7adc4dd4382b4f9cdde78597
+    m_Address: Assets/Rooms/Room4.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 2bb050dd98fb3f246947ffc2b92856e9, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: d443888fd424bfc4392a1c8c18a288e6, type: 2}
+    - {fileID: 11400000, guid: 6d665c312391ce34085340a3baeceefe, type: 2}
