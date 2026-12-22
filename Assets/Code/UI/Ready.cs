@@ -17,7 +17,7 @@ public class Ready : MonoBehaviour
             partidaIniciada = true;
             Debug.Log("Los dos jugadores están listos");
             Time.timeScale = 1;
-            //respawnplaers
+            GameState.instance.RespawnAll();
         }
     }
 }
