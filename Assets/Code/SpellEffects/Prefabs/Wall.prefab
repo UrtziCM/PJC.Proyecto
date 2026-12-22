@@ -9,7 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4386550851384956410}
-  - component: {fileID: 5338421874000170122}
+  - component: {fileID: 7868102500543954363}
+  - component: {fileID: 2106651394997279804}
   m_Layer: 0
   m_Name: Wall
   m_TagString: Untagged
@@ -33,7 +34,7 @@ Transform:
   - {fileID: 8777373306538473622}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5338421874000170122
+--- !u!114 &7868102500543954363
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,15 +43,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 6782580235941685279}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29ad72313518a5345bbe97d43520fee6, type: 3}
+  m_Script: {fileID: 11500000, guid: 059b133b40a52954c92a2f02706356fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
-  health: 5
-  maxHealth: 5
+  health: 1
+  maxHealth: 1
   canRegen: 0
   regenStartTimer: 0
   timeToStartRegen: 2
   regenDuration: 3
+  takeDmgModifier: 0
+--- !u!114 &2106651394997279804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6782580235941685279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97af8332d9f14d34294cbfef4c011c60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
 --- !u!1 &7249661393329194357
 GameObject:
   m_ObjectHideFlags: 0

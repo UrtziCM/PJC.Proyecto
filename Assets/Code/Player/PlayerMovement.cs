@@ -5,12 +5,26 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement Settings")]
-    [SerializeField] private float moveSpeed = 6f;
-    [SerializeField] private float gravity = -20f;
+    [SerializeField] private float baseMoveSpeed = 6f;
+    [SerializeField] private float baseGravity = -20f;
 
     [Header("Force / Impact Settings")]
     [SerializeField] private float mass = 1f;
     [SerializeField] private float forceDamping = 5f;
+
+    [Header("Stats Modifiers")]
+    public float speedModifier = 0f;
+    public float gravityModifier = 0f;
+
+    private float moveSpeed
+    {
+        get { return baseMoveSpeed * Mathf.Max(0f, 1f + speedModifier); }
+    }
+
+    private float gravity
+    {
+        get { return baseGravity * Mathf.Max(0f, 1f + gravityModifier); }
+    }
 
     [SerializeField]
     public GameObject head;
