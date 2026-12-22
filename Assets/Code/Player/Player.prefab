@@ -253,6 +253,7 @@ GameObject:
   - component: {fileID: 7658799374542039003}
   - component: {fileID: 8272481030749920889}
   - component: {fileID: 1070337929775906197}
+  - component: {fileID: 5546292377907509207}
   - component: {fileID: 2744657822428299613}
   - component: {fileID: 3441848119156318251}
   - component: {fileID: 4892423486437512187}
@@ -369,6 +370,21 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 62a5885bfd30a39459ba37a9e1ab4687, type: 2}
   - {fileID: 11400000, guid: 62a5885bfd30a39459ba37a9e1ab4687, type: 2}
   spellCastDistance: 0.75
+--- !u!114 &5546292377907509207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7050662446692505475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0fffce19d409cf4abf5c494d0e4a41c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInvokePauseMenu
+  pauseMenu: {fileID: 6524823986500645941}
+  playerCamera: {fileID: 6703200136610355346}
+  multiplayerEventSystem: {fileID: 883326723691031996}
 --- !u!114 &2744657822428299613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2187,7 +2203,7 @@ PrefabInstance:
     - target: {fileID: 8628925729530079924, guid: 7d4369451f82c2449820773ab7cba1e4, type: 3}
       propertyPath: playerInvokePauseMenu
       value: 
-      objectReference: {fileID: 5455799980074754611}
+      objectReference: {fileID: 5546292377907509207}
     - target: {fileID: 8628925729530079924, guid: 7d4369451f82c2449820773ab7cba1e4, type: 3}
       propertyPath: multiplayerEventSystem
       value: 
