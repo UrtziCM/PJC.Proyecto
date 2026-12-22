@@ -10,8 +10,6 @@ public class RoomLoaderManager : MonoBehaviour
     //Nivel de profundidad a la que genera salas contiguas (0 ninguna, 1 las de al lado, 2 las dos contiguas etc...)
     [SerializeField] int range = 1;
 
-    private const int MaxLevel = 2;
-
     private AsyncOperationHandle<GameObject>[] handles;
     private bool[] loaded;
     private int lastLevel = -99;
@@ -43,7 +41,7 @@ public class RoomLoaderManager : MonoBehaviour
     {
         for (int i = 0; i < rooms.Length; i++)
         {
-            int level = i - MaxLevel;
+            int level = i - 2;
             int distance = Mathf.Abs(level - currentLevel);
 
             if (distance <= range && !loaded[i])
