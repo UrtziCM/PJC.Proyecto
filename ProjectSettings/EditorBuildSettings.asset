@@ -9,11 +9,8 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 717e586ecafc7404d8cbead4dd23b5cb
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
-    path: Assets/Scenes/SpellTestingScene.unity
-    guid: d69b292f5f4074a47830c8ea6e35c9db
+    path: Assets/Scenes/Rooms.unity
+    guid: 2ea469242f2579c4caa06ac71387aae0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
