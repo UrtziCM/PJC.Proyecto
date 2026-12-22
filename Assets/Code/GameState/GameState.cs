@@ -6,6 +6,8 @@ public class GameState : MonoBehaviour
     public int CurrentLevel { get; private set; }
     private RespawnStation[] spawns;
 
+    private PlayerRespawn[] players = new PlayerRespawn[2];
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +18,21 @@ public class GameState : MonoBehaviour
         }
         instance = this;
         DontDestroyOnLoad(gameObject);
+        spawns = new RespawnStation[10];
+        spawns = FindObjectsByType<RespawnStation>(sortMode: FindObjectsSortMode.None);
+    }
+
+    public void AddPlayer(PlayerRespawn player)
+    {
+        Debug.Log(player.playerType);
+        if (player.playerType == PlayerType.PLAYER_A)
+        {
+            players[0] = player;
+        }
+        else
+        {
+            players[1] = player;
+        }
     }
 
     // Update is called once per frame
@@ -42,5 +59,27 @@ public class GameState : MonoBehaviour
     public void ChangeLevel(int level)
     {
         CurrentLevel = level;
+    }
+
+    public void DuelEnded(PlayerType winner)
+    {
+        if (winner == PlayerType.PLAYER_A)
+            CurrentLevel--;
+        else
+            CurrentLevel++;
+        if (Mathf.Abs(CurrentLevel) >= 3)
+        {
+            Win(winner);
+            return;
+        }
+        foreach (PlayerRespawn pr in players)
+        {
+            pr.Respawn(GetRespawn(pr, CurrentLevel).GetRespawnPosition());
+        }
+    }
+
+    private void Win(PlayerType winner)
+    {
+        Debug.Log(winner + " won.");
     }
 }

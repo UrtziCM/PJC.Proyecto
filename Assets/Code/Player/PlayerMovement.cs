@@ -41,6 +41,8 @@ public class PlayerMovement : MonoBehaviour
 
     public bool isDead;
 
+    private Vector3 warpPosition;
+
     public void Die()
     {
         isDead = true;
@@ -101,6 +103,17 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 finalVelocity = (move * moveSpeed) + _verticalVelocity + _impactForce;
         _controller.Move(finalVelocity * Time.deltaTime);
+
+        if (warpPosition != Vector3.zero)
+        {
+            _controller.enabled = false; // por qué unity, por qué
+            transform.position = warpPosition;
+            _impactForce = Vector3.zero;
+            _verticalVelocity = Vector3.zero;
+            warpPosition = Vector3.zero;
+            _controller.enabled = true;
+        }
+
     }
 
     private void ApplyExternalForces()
@@ -129,5 +142,11 @@ public class PlayerMovement : MonoBehaviour
             direction.y = 0;
         }
         _impactForce += (direction * magnitude) / mass;
+    }
+
+    public void Warp(Vector3 position)
+    {
+        Debug.Log("Warping character to " + position);
+        warpPosition = position;
     }
 }
