@@ -8,7 +8,6 @@ public class DeviceHandler : MonoBehaviour
     [SerializeField]
     GameObject deviceHandler;
     public static bool hasTimeStopped = false;
-    public bool hasLostDevice = false;
     private void Start()
     {
         deviceHandler.SetActive(false);
@@ -21,7 +20,6 @@ public class DeviceHandler : MonoBehaviour
             hasTimeStopped = true;
             Time.timeScale = 0.0f;
         }
-        //OnDeviceLostEvent?.Invoke(true);
     }
     public void OnDeviceRegained()
     {
@@ -39,6 +37,5 @@ public class DeviceHandler : MonoBehaviour
             hasTimeStopped = false;
             Time.timeScale = 1.0f;
         }
-        //OnDeviceLostEvent?.Invoke(false);
     }
 }
