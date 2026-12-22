@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField]
     MenuButton exitButton;
 
+    
     public delegate bool PauseMenuAction(bool isPaused);
     public event PauseMenuAction OnPauseMenuOpened;
     private void Start()
