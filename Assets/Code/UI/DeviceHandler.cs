@@ -1,26 +1,41 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XInput;
 
 public class DeviceHandler : MonoBehaviour
 {
     [SerializeField]
     GameObject deviceHandler;
-    public delegate void DeviceHandlerAction(bool hasLostDevice);
-    public event DeviceHandlerAction OnDeviceLostEvent;
-    void OnDeviceLost()
-    {
-        deviceHandler.SetActive(true);
-        OnDeviceLostEvent?.Invoke(true);
-    }
-    void OnDeviceRegained()
+    public static bool hasTimeStopped = false;
+    private void Start()
     {
         deviceHandler.SetActive(false);
-        OnDeviceLostEvent?.Invoke(false);
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void OnDeviceLost()
     {
-        deviceHandler = Instantiate(deviceHandler, Vector3.zero, Quaternion.identity);
+        deviceHandler.SetActive(true);
+        if (!hasTimeStopped)
+        {
+            hasTimeStopped = true;
+            Time.timeScale = 0.0f;
+        }
+    }
+    public void OnDeviceRegained()
+    {
+        deviceHandler.SetActive(false);
+        int numDevicesConnected = 0;
+        foreach (var device in InputSystem.devices)
+        {
+            if (device is Gamepad)
+            {
+                numDevicesConnected++;
+            }
+        }
+        if (numDevicesConnected == 2)
+        {
+            hasTimeStopped = false;
+            Time.timeScale = 1.0f;
+        }
     }
 }
