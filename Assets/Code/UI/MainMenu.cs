@@ -25,6 +25,13 @@ public class MainMenu : MonoBehaviour
         newGameButton.OnClicked -= StartNewGame;
         exitButton.OnClicked -= ExitGame;
     }
+    private void OnApplicationFocus(bool focus)
+    {
+        if (focus)
+        {
+            EventSystem.current.SetSelectedGameObject(newGameButton.gameObject);
+        }
+    }
     void StartNewGame()
     {
         SceneManager.LoadScene(newGameSceneName);

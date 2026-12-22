@@ -194,7 +194,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   newGameButton: {fileID: 8649651209428935969}
   exitButton: {fileID: 9176144984659892862}
-  newGameSceneName: SpellTestingScene
+  newGameSceneName: Rooms
 --- !u!1001 &4202001293112890408
 PrefabInstance:
   m_ObjectHideFlags: 0
