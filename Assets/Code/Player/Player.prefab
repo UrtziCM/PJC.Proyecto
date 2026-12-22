@@ -256,6 +256,8 @@ GameObject:
   - component: {fileID: 2744657822428299613}
   - component: {fileID: 3441848119156318251}
   - component: {fileID: 4892423486437512187}
+  - component: {fileID: 8174719283016790599}
+  - component: {fileID: -8433483170788726994}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -415,6 +417,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9de2f6552d2a584a9f91a4c7729ce82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FocusLostEvent
+--- !u!114 &8174719283016790599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7050662446692505475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 059b133b40a52954c92a2f02706356fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
+  health: 1
+  maxHealth: 1
+  canRegen: 0
+  regenStartTimer: 0
+  timeToStartRegen: 2
+  regenDuration: 3
+  takeDmgModifier: 0
+--- !u!114 &-8433483170788726994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7050662446692505475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d7727179e9edc24992bbb67ba2bbdb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
 --- !u!1001 &1865260372660261781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1790,6 +1823,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1191711909175497505}
+    - target: {fileID: 1068469594102000635, guid: ff7ff1b9dc47d7040a2f64f827c8e2fb, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1068469594102000635, guid: ff7ff1b9dc47d7040a2f64f827c8e2fb, type: 3}
       propertyPath: m_PlaneDistance
       value: 0.1

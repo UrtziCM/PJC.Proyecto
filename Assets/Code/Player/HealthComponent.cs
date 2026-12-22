@@ -64,6 +64,7 @@ public class HealthComponent : MonoBehaviour
         if (health <= 0)
         {
             onDead?.Invoke();
+            GameState.instance.DuelEnded((GetComponent<PlayerRespawn>().playerType == PlayerType.PLAYER_A) ? PlayerType.PLAYER_B : PlayerType.PLAYER_A);
         }
     }
 
