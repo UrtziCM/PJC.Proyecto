@@ -12,19 +12,10 @@ public class PlayerInvokePauseMenu : MonoBehaviour
     MultiplayerEventSystem multiplayerEventSystem;
     bool isPaused = false;
     public static bool hasGamePaused = false;
-    bool hasLostDevice = false;
-    DeviceHandler deviceHandler;
 
     private void Start()
     {
         pauseMenu.SetActive(false);
-        deviceHandler = GetComponent<DeviceHandler>();
-        deviceHandler.OnDeviceLostEvent += HasDeviceLost;
-    }
-    private void OnDestroy()
-    {
-        deviceHandler.OnDeviceLostEvent -= HasDeviceLost;
-
     }
     public void OnPause()
     {
@@ -58,13 +49,6 @@ public class PlayerInvokePauseMenu : MonoBehaviour
         pauseMenu.SetActive(false);
         Time.timeScale = 1;
         pauseMenu.GetComponent<PauseMenu>().PauseGame(_isPaused);
-    }
-    void HasDeviceLost(bool _hasLostDevice)
-    {
-        hasLostDevice = _hasLostDevice;
-        isPaused = true;
-        Time.timeScale = 0;
-        pauseMenu.SetActive(isPaused);
     }
     public GameObject GetPauseMenu()
     {
