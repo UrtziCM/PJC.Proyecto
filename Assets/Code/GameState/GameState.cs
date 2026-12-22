@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -72,10 +73,8 @@ public class GameState : MonoBehaviour
             Win(winner);
             return;
         }
-        foreach (PlayerRespawn pr in players)
-        {
-            pr.Respawn(GetRespawn(pr, CurrentLevel).GetRespawnPosition());
-        }
+        RespawnAll();
+        
     }
 
     private async void Win(PlayerType winner)
@@ -86,5 +85,14 @@ public class GameState : MonoBehaviour
         // Async
         Task t = new Task(OnlineLeaderboard.UploadMatchResult);
         t.Start();
+        
+    }
+
+    public void RespawnAll()
+    {
+        foreach (PlayerRespawn pr in players)
+        {
+            pr.Respawn(GetRespawn(pr, CurrentLevel).GetRespawnPosition());
+        }
     }
 }
