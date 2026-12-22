@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class GameState : MonoBehaviour
@@ -78,8 +79,13 @@ public class GameState : MonoBehaviour
         }
     }
 
-    private void Win(PlayerType winner)
+    private async void Win(PlayerType winner)
     {
         Debug.Log(winner + " won.");
+        // Sync
+        //OnlineLeaderboard.UploadMatchResult();
+        // Async
+        Task t = new Task(OnlineLeaderboard.UploadMatchResult);
+        t.Start();
     }
 }
