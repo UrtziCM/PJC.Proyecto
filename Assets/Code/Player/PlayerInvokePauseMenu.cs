@@ -1,7 +1,5 @@
-using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using static UnityEngine.Rendering.DebugUI;
+using UnityEngine.InputSystem.UI;
 
 public class PlayerInvokePauseMenu : MonoBehaviour
 {
@@ -10,55 +8,63 @@ public class PlayerInvokePauseMenu : MonoBehaviour
 
     [SerializeField]
     GameObject playerCamera;
+    [SerializeField]
+    MultiplayerEventSystem multiplayerEventSystem;
     bool isPaused = false;
-    bool hasLostDevice = false; 
+    public static bool hasGamePaused = false;
+    bool hasLostDevice = false;
     DeviceHandler deviceHandler;
-
 
     private void Start()
     {
         pauseMenu.SetActive(false);
-        pauseMenu.GetComponent<PauseMenu>().OnPauseMenuOpened += OnPauseMenuOpened;
         deviceHandler = GetComponent<DeviceHandler>();
         deviceHandler.OnDeviceLostEvent += HasDeviceLost;
     }
     private void OnDestroy()
     {
-        pauseMenu.GetComponent<PauseMenu>().OnPauseMenuOpened -= OnPauseMenuOpened;
         deviceHandler.OnDeviceLostEvent -= HasDeviceLost;
-        
+
     }
     public void OnPause()
     {
-        if (isPaused) //Entrar es al quitar pausa
+        if (!hasGamePaused)
         {
-            isPaused = false;
-            pauseMenu.SetActive(false);
-            Time.timeScale = 1;
+            hasGamePaused = true;
+            if (isPaused)
+            {
+                isPaused = false;
+                pauseMenu.SetActive(false);
+                Time.timeScale = 1;
+                pauseMenu.GetComponent<PauseMenu>().PauseGame(false);
+            }
+            else
+            {
+                isPaused = true;
+                pauseMenu.SetActive(true);
+                Time.timeScale = 0;
+                pauseMenu.GetComponent<PauseMenu>().PauseGame(true);
+            }
         }
-        else //Poner pausa
+        else 
         {
-            isPaused = true;
-            pauseMenu.SetActive(true);
-            Time.timeScale = 0;
+            return;
         }
+        //true para quitar pausa, false para pausar
     }
-    bool OnPauseMenuOpened(bool hasPaused)
+    public void SetPause(bool _isPaused)
     {
-        isPaused = hasPaused;
-        return isPaused;
+        isPaused = false;
+        pauseMenu.SetActive(false);
+        Time.timeScale = 1;
+        pauseMenu.GetComponent<PauseMenu>().PauseGame(_isPaused);
     }
     void HasDeviceLost(bool _hasLostDevice)
     {
-        //if (GameIsPaused) return;
         hasLostDevice = _hasLostDevice;
         isPaused = true;
         Time.timeScale = 0;
         pauseMenu.SetActive(isPaused);
-    }
-    public bool hasPaused()
-    {
-        return isPaused;
     }
     public GameObject GetPauseMenu()
     {
