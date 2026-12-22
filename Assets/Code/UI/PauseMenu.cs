@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -10,20 +11,17 @@ public class PauseMenu : MonoBehaviour
     MenuButton mainMenuButton;
     [SerializeField]
     MenuButton exitButton;
+    [SerializeField]
+    MultiplayerEventSystem multiplayerEventSystem;
+    [SerializeField]
+    PlayerInvokePauseMenu playerInvokePauseMenu;
 
-    
-    public delegate bool PauseMenuAction(bool isPaused);
-    public event PauseMenuAction OnPauseMenuOpened;
-    private void Start()
-    {
-        EventSystem.current.SetSelectedGameObject(continueButton.gameObject);
-    }
+
     private void OnEnable()
     {
         continueButton.OnClicked += ContinueGame;
         mainMenuButton.OnClicked += GoToMainMenu;
         exitButton.OnClicked += ExitGame;
-        EventSystem.current.SetSelectedGameObject(continueButton.gameObject);
     }
     private void OnDisable()
     {
@@ -33,16 +31,13 @@ public class PauseMenu : MonoBehaviour
     }
     public void PauseGame(bool isPaused)
     {
-        EventSystem.current.SetSelectedGameObject(continueButton.gameObject);
-        OnPauseMenuOpened?.Invoke(isPaused);
-        Time.timeScale = isPaused ? 0 : 1;
-        this.gameObject.SetActive(isPaused);
+        multiplayerEventSystem.playerRoot = isPaused ? this.gameObject : null;
+        multiplayerEventSystem.SetSelectedGameObject(isPaused ? continueButton.gameObject : null);
     }
     void ContinueGame()
     {
-        Time.timeScale = 1;
-        gameObject.SetActive(false);
-        OnPauseMenuOpened?.Invoke(false);
+        PlayerInvokePauseMenu.hasGamePaused = false;
+        playerInvokePauseMenu.SetPause(false);
     }
     void GoToMainMenu()
     {
